@@ -6,6 +6,8 @@ This is a do-it-yourself kit for IT admins evaluating cloud desktops. It gives y
 
 [**Start with Azure**](docs/azure.md) · [**Start with Google Cloud**](gcp/README.md) · [**Try the sample report without a cloud account**](#try-it-without-a-cloud-account)
 
+![Illustration of a desktop between two clouds: a server cluster on one side and a single server on the other.](docs/images/cloud-desktop-hero.jpg)
+
 ## What do I get?
 
 | If you want to… | Start here | What you should expect |
