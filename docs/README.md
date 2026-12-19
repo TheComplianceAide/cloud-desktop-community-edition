@@ -1,13 +1,20 @@
-# Operator guide
+# Cloud Desktop Community Edition: operator guide
 
-Read the first two guides before entering a cloud console. Finish the pilot by checking access and tearing down what you created.
+**Set up a small Windows desktop lab in a cloud account you own.** This guide takes you from choosing the right setup to opening a test desktop, checking who can connect, and cleaning up. [Read the project overview and try a free offline example](../README.md).
 
-| Step | Guide | What you should have at the end |
+- **Azure:** Use this if you want a desktop delivered through Azure Virtual Desktop. The template builds the workspace, desktop pool, private network, and diagnostics. You add a Windows session host and approve the test users.
+- **Google Cloud:** Use this if you want one private Windows Server VM for an administrator. You connect through Google’s authenticated tunnel and sign in to Windows separately. This is not a multi-user desktop service.
+
+## Start here
+
+| Step | What to do | What you’ll have when you finish |
 | --- | --- | --- |
-| 1 | [Before you start](00-before-you-start.md) | A chosen provider, empty sandbox, named owner, and approved scope |
-| 2 | [Understand costs](01-costs.md) | An estimate for both running and idle resources, with an owner and stop date |
-| 3A | [Deploy the Azure foundation](azure.md) | A separate, reviewed plan and a host setup path |
-| 3B | [Deploy the Google Cloud admin lab](../gcp/README.md) | One private Windows VM and an approved access path |
-| 4 | [Day-one checks and troubleshooting](02-day-one.md) | Evidence that the right user can sign in and the wrong user cannot |
-| 5 | [Generate a draft evidence packet](../evidence/README.md) | An offline draft with unverified checks left open |
-| 6 | [Operate and tear down](03-operate-and-teardown.md) | A handoff or cleanup record, including any retained costs |
+| 1 | [Prepare a sandbox](00-before-you-start.md) | A provider, empty sandbox, approved scope, and named owner |
+| 2 | [Estimate running and idle costs](01-costs.md) | A cost estimate and a stop date before creating anything |
+| 3 | Follow either the [Azure desktop guide](azure.md) or the [Google Cloud admin lab guide](../gcp/README.md) | A reviewed plan and the steps to open a test desktop |
+| 4 | [Verify access and troubleshoot](02-day-one.md) | Evidence that an approved person can connect and an unapproved person cannot |
+| 5 | [Make a draft evidence packet](../evidence/README.md) | A report that distinguishes what you verified from what you didn’t |
+| 6 | [Operate the lab or tear it down](03-operate-and-teardown.md) | A handoff or cleanup record, including any resources still billing |
+
+> [!IMPORTANT]
+> This kit is for fictional data in commercial-cloud sandboxes. Offline checks have passed; live deployment, sign-in, and recovery are unverified. Do not use it for CUI, customer records, or as proof of compliance.
