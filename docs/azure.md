@@ -1,5 +1,8 @@
 # Azure: stand up a desktop pilot
 
+> [!IMPORTANT]
+> Commercial reference only. Do not use this guide for an Azure Government project. A separate Azure Government deployment guide and verification are required.
+
 This path starts with the AVD control plane and network. Bicep does **not** create or register a Windows session host. Expect an empty desktop feed or failed connection until the session host and its users are provisioned.
 
 ## 1. Prepare

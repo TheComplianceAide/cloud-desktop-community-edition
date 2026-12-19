@@ -1,5 +1,8 @@
 # Cloud Desktop Community Edition
 
+> [!IMPORTANT]
+> If your project requires Azure Government, stop here. The current Azure scripts target commercial Azure only and are not the Azure Government release. The Google Cloud scripts are a separate commercial admin lab, not an Assured Workloads deployment. Neither path is approved here for government-controlled data.
+
 **Build a small Windows desktop lab in your own Azure or Google Cloud account, then prove who can connect and document what you checked.**
 
 This is a do-it-yourself kit for IT admins evaluating cloud desktops. It gives you infrastructure templates, step-by-step setup instructions, and a tool that turns your observations into an evidence summary and a draft System Security Plan (SSP). You run it in your own sandbox. No ComplianceAide account or subscription is required.

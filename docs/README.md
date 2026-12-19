@@ -1,5 +1,8 @@
 # Cloud Desktop Community Edition: operator guide
 
+> [!IMPORTANT]
+> Azure Government is the required Azure target for the government edition. The existing Azure instructions below are a commercial reference only; do not run them for an Azure Government project. The Google Cloud path is a commercial lab, not an Assured Workloads deployment.
+
 **Set up a small Windows desktop lab in a cloud account you own.** This guide takes you from choosing the right setup to opening a test desktop, checking who can connect, and cleaning up. [Read the project overview and try a free offline example](../README.md).
 
 - **Azure:** Use this if you want a desktop delivered through Azure Virtual Desktop. The template builds the workspace, desktop pool, private network, and diagnostics. You add a Windows session host and approve the test users.
