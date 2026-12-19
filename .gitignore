@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!gcp/example.tfvars
+*.auto.tfvars.json
+*.local.bicepparam
+.env*
+evidence-output/
+.DS_Store

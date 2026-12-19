@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "cloud": "AzureCloud",
+  "asOf": "2026-01-15",
+  "kind": "synthetic",
+  "observations": [
+    {"signal": "host-pool-present", "result": "seen", "source": "azure-resource-inventory"},
+    {"signal": "no-session-host-public-ip", "result": "seen", "source": "azure-network-review"},
+    {"signal": "avd-test-log-received", "result": "not-seen", "source": "azure-monitor-test"},
+    {"signal": "test-restore-succeeded", "result": "unverified"}
+  ]
+}

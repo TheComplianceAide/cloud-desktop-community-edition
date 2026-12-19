@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 5 ]]; then
+  echo "Usage: bin/azure-plan SUBSCRIPTION_UUID TENANT_UUID RESOURCE_GROUP PREFIX REGION" >&2
+  exit 2
+fi
+subscription=$1
+tenant=$2
+group=$3
+prefix=$4
+region=$5
+uuid='^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+[[ $subscription =~ $uuid && $tenant =~ $uuid ]] || { echo 'Use lowercase subscription and tenant UUIDs.' >&2; exit 2; }
+[[ $group =~ ^[a-zA-Z0-9][a-zA-Z0-9_.()-]{0,89}$ && $group != *. ]] || { echo 'Invalid resource group name.' >&2; exit 2; }
+[[ $prefix =~ ^[a-z][a-z0-9-]{1,13}[a-z0-9]$ ]] || { echo 'Use a 3–15 character lowercase prefix (letters, numbers, hyphens), starting with a letter and ending alphanumeric.' >&2; exit 2; }
+[[ $region =~ ^[a-z][a-z0-9]{1,30}$ ]] || { echo 'Specify a canonical Azure region name, such as eastus2.' >&2; exit 2; }
+command -v az >/dev/null || { echo 'Azure CLI is required.' >&2; exit 1; }
+
+cloud=$(az cloud show --query name --output tsv)
+[[ "$cloud" == AzureCloud ]] || { echo 'Only commercial AzureCloud is supported by this starter.' >&2; exit 1; }
+actual=$(az account show --subscription "$subscription" --query tenantId --output tsv)
+[[ "$actual" == "$tenant" ]] || { echo 'The selected subscription has a different tenant; refusing to plan.' >&2; exit 1; }
+az group show --subscription "$subscription" --name "$group" --query name --output tsv >/dev/null
+root=$(cd -- "$(dirname -- "$0")/.." && pwd)
+exec az deployment group what-if --subscription "$subscription" \
+  --resource-group "$group" --template-file "$root/infra/main.bicep" \
+  --parameters prefix="$prefix" location="$region"

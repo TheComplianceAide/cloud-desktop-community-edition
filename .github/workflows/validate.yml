@@ -1,0 +1,28 @@
+name: Validate starters
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Test evidence and plan guardrails
+        run: python3 -m unittest discover -s tests -v
+      - name: Compile Azure Bicep without cloud credentials
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location https://github.com/Azure/bicep/releases/download/v0.50.24/bicep-linux-x64 --output "$RUNNER_TEMP/bicep"
+          echo "34ed5bae619f0f3ed2a131ea8b297a4a7236ca848ff31118a36732b52885a01f  $RUNNER_TEMP/bicep" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/bicep"
+          "$RUNNER_TEMP/bicep" build infra/main.bicep --outfile "$RUNNER_TEMP/azure.json"
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: 1.11.4
+          terraform_wrapper: false
+      - name: Validate Google Cloud Terraform without cloud credentials
+        run: |
+          terraform -chdir=gcp fmt -check -recursive
+          terraform -chdir=gcp init -backend=false -input=false -lockfile=readonly
+          terraform -chdir=gcp validate
+          terraform -chdir=gcp test

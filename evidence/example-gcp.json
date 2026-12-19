@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "cloud": "GoogleCloud",
+  "asOf": "2026-01-15",
+  "kind": "synthetic",
+  "observations": [
+    {"signal": "test-desktop-present", "result": "seen", "source": "gcp-asset-inventory"},
+    {"signal": "no-desktop-external-ip", "result": "seen", "source": "gcp-network-review"},
+    {"signal": "gcp-test-log-received", "result": "not-seen", "source": "gcp-logging-test"}
+  ]
+}
