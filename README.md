@@ -1,23 +1,28 @@
 # Cloud Desktop Community Edition
 
-A private, independently authored ComplianceAide reference project for running a Windows desktop pilot in **your own cloud account**. Choose either cloud; neither path depends on the other or on a ComplianceAide subscription.
+Two ways to start a Windows desktop pilot in your own cloud account. Choose Azure for a desktop delivered through Azure Virtual Desktop (AVD), or Google Cloud for one private Windows VM for an administrator. Neither needs a ComplianceAide subscription.
 
-| Path | What you get | What you still do |
+**Status: starter.** The [infrastructure and evidence checks](https://github.com/TheComplianceAide/cloud-desktop-community-edition/actions/runs/50489794384) passed without cloud credentials. No Azure or Google Cloud deployment, Windows sign-in, or production data handling has been verified.
+
+| Choose | This repo sets up | You still need to do |
 | --- | --- | --- |
-| [Azure](docs/azure.md) | Bicep foundation for a pooled Azure Virtual Desktop deployment: workspace, desktop app group, host pool, network and diagnostics | Add a Windows session host in Azure, configure Microsoft Entra access, and prove sign-in |
-| [Google Cloud](gcp/README.md) | Terraform foundation for a private Windows VM with Identity-Aware Proxy (IAP) access | Grant pilot access, configure Windows sign-in and review the VM; it is not a managed VDI broker or a multi-user service |
-| [Evidence and SSP starter](evidence/README.md) | Read-only inventory capture plus offline rendering from a small manifest | Verify the actual system, supply evidence references, and have an owner review the output |
+| [Azure Virtual Desktop](docs/azure.md) | A pooled host pool, desktop app group, workspace, private host subnet, outbound NAT, and diagnostics | Add a Windows session host and authorized users, configure Entra sign-in, and prove a desktop opens |
+| [Google Cloud](gcp/README.md) | One Windows Server VM without a public IP, with firewall access for an Identity-Aware Proxy (IAP) RDP tunnel | Approve the Google and Windows sign-ins separately, verify activation, and operate the VM; this is not a multi-user desktop service |
+| [Evidence starter](evidence/README.md) | An offline evidence summary and draft System Security Plan (SSP) | Review actual evidence privately and mark anything you could not verify |
 
 ## Start here
 
-1. Read the [pilot and cost checklist](docs/pilot-checklist.md).
-2. Pick one provider above and start with a sandbox and fictional data. Review the plan before creating any resources.
-3. Run the acceptance tests in the checklist, then [generate a draft evidence packet](evidence/README.md).
+1. Read the [guide index](docs/README.md) and [before-you-start checklist](docs/00-before-you-start.md).
+2. Read [what stays on the bill](docs/01-costs.md) before planning either deployment.
+3. Follow the guide for your provider. Use [day-one checks](docs/02-day-one.md) to verify access, then keep the [operations and teardown guide](docs/03-operate-and-teardown.md) handy.
 
-**Do not put CUI or customer data in this starter deployment.** It is not a CMMC assessment, FedRAMP authorization, System Security Plan approval, or proof that any Azure or Google service is in a particular authorized boundary. Commercial clouds only in this release. Azure Government and Google Cloud Assured Workloads are not validated paths. No deployments are run by this repository's CI.
+**Synthetic data only.** Do not use this starter with CUI or customer records. It does not grant authorization or establish FedRAMP or CMMC compliance. These templates target commercial clouds; Azure Government and Google Cloud Assured Workloads are not supported deployment paths here. File sharing, profiles, backups, endpoint management, and production policy are not provisioned.
 
-## Project boundaries
+## Repository map
 
-Included: infrastructure source, operator guidance, a testable evidence renderer, and offline/build validation. Not included: tenant policies, endpoint enrollment and licensing, managed profiles or file shares, tested backups, Windows session validation, or an authorization package ready for submission. The GCP pilot and Azure AVD are different designs, not equivalent services.
+- [infra/](infra/) and [bin/azure-plan](bin/azure-plan): Azure template and preview wrapper.
+- [gcp/](gcp/): Google Cloud Terraform, examples, and provider-mock tests.
+- [evidence/](evidence/): fictional fixtures, optional read-only collection, and offline reports.
+- [tests/](tests/): offline evidence and command guardrails.
 
-Inspired by the customer-owned model described in the [Hermathena Community Edition public overview](https://github.com/hermathenalabs/community-edition). This is not a fork or an Azure/GCP port of their source. No upstream code, templates, or assets are included. No public redistribution rights are granted by this private repo.
+The customer-owned approach and plain-language guide structure are inspired by the [Hermathena Community Edition public overview](https://github.com/hermathenalabs/community-edition). This is an independent project; it contains no Hermathena source or templates. The repository is public, but no open-source license has been selected.

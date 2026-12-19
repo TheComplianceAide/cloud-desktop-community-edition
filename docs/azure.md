@@ -4,7 +4,7 @@ This path starts with the AVD control plane and network. Bicep does **not** crea
 
 ## 1. Prepare
 
-Use a dedicated empty **commercial Azure** sandbox resource group. Confirm Microsoft Entra tenant, subscription, region (both AVD metadata and VM/image availability), licensing, and vCPU quota. Have a group for pilot users and a separate administrator role. Register the providers listed in [infra/README.md](../infra/README.md) in the sandbox subscription if not already registered. Review the candidate architecture with whoever owns the tenant; the scripts do not change tenants, enroll devices, create groups, or turn on other services.
+Use a dedicated empty **commercial Azure** sandbox resource group. Confirm Microsoft Entra tenant, subscription, region (both AVD metadata and VM/image availability), licensing, and vCPU quota. Have a group for pilot users and a separate administrator role. Check registration of `Microsoft.DesktopVirtualization`, `Microsoft.Network`, `Microsoft.OperationalInsights` and `Microsoft.Insights`; `Microsoft.Compute` is needed when you add a VM. Have an authorized operator review any missing registrations; the preview does not register providers. Review the candidate architecture with whoever owns the tenant; the scripts do not change tenants, enroll devices, create groups, or turn on other services.
 
 Prerequisites: Azure CLI with a recent Bicep CLI and Bash. On a system with Azure CLI but not Bicep, have the operator install it via the [official Bicep setup instructions](https://learn.microsoft.com/azure/azure-resource-manager/bicep/install). Authenticate yourself and explicitly select the matching Azure cloud/subscription.
 

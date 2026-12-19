@@ -4,12 +4,12 @@ From the repository root (Python 3.9+; standard library only):
 
 ```bash
 umask 077
-python3 evidence/render.py evidence/example.json --out ./synthetic-evidence
+python3 evidence/render.py evidence/example.json --out ./evidence-output
 ```
 
 For the Google Cloud desktop profile, use `evidence/example-gcp.json` and a different output directory. The two profiles list distinct checks; they do not certify equivalent controls or deployments.
 
-The output path must not already exist and its parent must already exist. The tool writes an evidence summary and an incomplete SSP starter. This is **offline**; it does not connect to a cloud service, export raw inventory, validate an operator's evidence, or assert CUI readiness, CMMC compliance, or authorization. The Government cloud label is only a filing label, not validation of any infrastructure deployment. Do not commit operational input or output.
+The output path must not already exist and its parent must already exist. The tool writes an evidence summary and an incomplete SSP starter. This is **offline**; it does not connect to a cloud service, export raw inventory, validate an operator's evidence, or assert CUI readiness, CMMC compliance, or authorization. The Government cloud label is only a filing label, not validation of any infrastructure deployment. Do not commit operational input or output. Keep real review manifests and rendered packets outside this checkout in approved private storage.
 
 ## Create your own input
 
